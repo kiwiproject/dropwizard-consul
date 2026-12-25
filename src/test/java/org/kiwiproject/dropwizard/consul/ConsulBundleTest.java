@@ -78,7 +78,8 @@ class ConsulBundleTest {
         @Test
         void shouldNotFail_WhenUnableToConnectToConsul() {
             var bootstrap = mock(Bootstrap.class);
-            when(bootstrap.getConfigurationSourceProvider()).thenReturn(mock(ConfigurationSourceProvider.class));
+            var configurationSourceProvider = mock(ConfigurationSourceProvider.class);
+            when(bootstrap.getConfigurationSourceProvider()).thenReturn(configurationSourceProvider);
 
             var openPort = new LocalPortChecker().findRandomOpenPort().orElseThrow();
             doReturn(openPort).when(bundle).getConsulAgentPort();
@@ -133,7 +134,8 @@ class ConsulBundleTest {
         @Test
         void shouldInitializeViaSocketPath_WhenSocketPathIsPresent() {
             var bootstrap = mock(Bootstrap.class);
-            when(bootstrap.getConfigurationSourceProvider()).thenReturn(mock(ConfigurationSourceProvider.class));
+            var configurationSourceProvider = mock(ConfigurationSourceProvider.class);
+            when(bootstrap.getConfigurationSourceProvider()).thenReturn(configurationSourceProvider);
 
             doReturn(Optional.of("/tmp/consul.sock")).when(bundle).getConsulAgentUnixDomainSocketPath();
             assertThatCode(() -> bundle.initialize(bootstrap)).doesNotThrowAnyException();
